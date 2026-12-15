@@ -91,9 +91,8 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import dayjs from "dayjs";
-import Vue from "vue";
-import Component from "vue-class-component";
 
 type GoodInfo = {
   goodId?: number;
@@ -107,7 +106,7 @@ type GoodInfo = {
 @Component({
   components: {},
 })
-export default class Product extends Vue {
+class Product extends Vue {
   public gid = -1;
   public goodInfo: GoodInfo = {};
   public payDialogVisible = false;
@@ -169,6 +168,7 @@ export default class Product extends Vue {
     });
   }
 }
+export default toNative(Product);
 </script>
 
 <style lang="scss" scoped>

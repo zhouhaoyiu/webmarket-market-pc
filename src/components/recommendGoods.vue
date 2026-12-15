@@ -20,17 +20,16 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 enum goodRecommend {
   sellVolume = "销量",
   visitVolume = "访问量",
   shelfTime = "上架时间(新->旧)",
 }
-import Vue from "vue";
-import Component from "vue-class-component";
 @Component({
   components: {},
 })
-export default class RecommendGoods extends Vue {
+class RecommendGoods extends Vue {
   public get recommendName(): string {
     switch (this.recommend) {
       case "sellVolume":
@@ -91,6 +90,7 @@ export default class RecommendGoods extends Vue {
     );
   }
 }
+export default toNative(RecommendGoods);
 </script>
 
 <style lang="scss" scoped>

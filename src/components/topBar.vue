@@ -72,7 +72,7 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from "vue-property-decorator";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 type MarketInfo = {
   marketName: string;
   marketRecommend: string;
@@ -81,7 +81,7 @@ type MarketInfo = {
 @Component({
   components: {},
 })
-export default class TopBar extends Vue {
+class TopBar extends Vue {
   public marketInfo: MarketInfo = {
     marketName: "",
     marketRecommend: "",
@@ -187,6 +187,7 @@ export default class TopBar extends Vue {
     this.$router.go(0);
   }
 }
+export default toNative(TopBar);
 </script>
 
 <style lang="scss" scoped>

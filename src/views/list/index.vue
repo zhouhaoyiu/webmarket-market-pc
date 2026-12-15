@@ -40,13 +40,12 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import dayjs from "dayjs";
 @Component({
   components: {},
 })
-export default class List extends Vue {
+class List extends Vue {
   public gid = -1;
   public orderByObj = {
     default: "默认",
@@ -110,6 +109,7 @@ export default class List extends Vue {
     });
   }
 }
+export default toNative(List);
 </script>
 
 <style lang="scss" scoped>

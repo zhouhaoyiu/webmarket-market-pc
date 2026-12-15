@@ -6,19 +6,22 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from "vue-property-decorator";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import Footer from "./components/footer.vue";
 import getGoods from "./utils/getGoods";
 import getGoodsClassification from "./utils/getGoodsClassifacation";
 @Component({
   components: { Footer },
 })
-export default class App extends Vue {
+class App extends Vue {
   public mounted(): void {
-    getGoodsClassification();
-    getGoods();
+    Promise.all([getGoodsClassification(), getGoods()]).catch((error) => {
+      console.error("商品数据加载失败", error);
+      this.$message.error("暂时无法连接商城服务，请稍后重试。");
+    });
   }
 }
+export default toNative(App);
 </script>
 
 <style lang="scss" scoped>

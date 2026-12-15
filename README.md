@@ -3,27 +3,27 @@
 ## Project setup
 
 ``` bash
-yarn install
+pnpm install --frozen-lockfile
 ```
 
 ### Compiles and hot-reloads for development
 
 ``` bash
-yarn serve
+pnpm serve
 ```
 
 ### Compiles and minifies for production
 
 ``` bash
-yarn build
+pnpm build
 ```
 
 ### Lints and fixes files
 
 ``` bash
-yarn lint
+pnpm lint
 ```
 
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See `webpack.config.js` for the development server and production build settings.

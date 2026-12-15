@@ -4,7 +4,7 @@
     <ListBar v-if="$route.fullPath === '/home'"></ListBar>
 
     <div v-if="$route.fullPath === '/home'" class="carousel">
-      <el-carousel height="610px">
+      <el-carousel v-if="marketInfo && marketInfo.marketImages" height="610px">
         <el-carousel-item v-for="(image, index) in marketInfo.marketImages.split(',')" :key="index">
           <img :src="`http://localhost:8090/images/${image}`" alt="" />
         </el-carousel-item>
@@ -16,28 +16,33 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import Footer from "@/components/footer.vue";
 import ListBar from "@/components/ListBar.vue";
 import RecommendGoods from "@/components/recommendGoods.vue";
 import TopBar from "@/components/topBar.vue";
-import { Component, Vue } from "vue-property-decorator";
 
 @Component({
   components: { TopBar, ListBar, RecommendGoods, Footer },
 })
-export default class Home extends Vue {
+class Home extends Vue {
   async getCarousel(): Promise<void> {
     const res = await this.axios.get("/marketInfo/getMarketInfo");
     const data = res.data.data;
-    this.$store.commit("setMarketInfo", data[0]);
+    if (data?.length) this.$store.commit("setMarketInfo", data[0]);
   }
   get marketInfo() {
     return this.$store.state.marketInfo;
   }
   async created() {
-    await this.getCarousel();
+    try {
+      await this.getCarousel();
+    } catch (error) {
+      console.error("商城图片加载失败", error);
+    }
   }
 }
+export default toNative(Home);
 </script>
 
 <style lang="scss" scoped>

@@ -3,13 +3,11 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
-import { Prop, Watch } from "vue-property-decorator";
+import { Component, Vue, toNative, Prop } from "vue-facing-decorator";
 @Component({
   components: {},
 })
-export default class ShadowMask extends Vue {
+class ShadowMask extends Vue {
   @Prop({ type: Object }) public SelectClassification: any;
   public emitResetListBarIndex(): void {
     this.$emit("ResetHoverIndex");
@@ -24,6 +22,7 @@ export default class ShadowMask extends Vue {
     // document.body.removeChild(this.$el);
   }
 }
+export default toNative(ShadowMask);
 </script>
 
 <style lang="scss" scoped>

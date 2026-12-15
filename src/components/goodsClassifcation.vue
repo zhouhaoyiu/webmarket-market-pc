@@ -35,11 +35,11 @@
 </template>
 
 <script lang="ts">
-import { Component, Prop, Vue, Watch } from "vue-property-decorator";
+import { Component, Vue, toNative, Prop, Watch } from "vue-facing-decorator";
 @Component({
   components: {},
 })
-export default class GoodsClassificationDeatil extends Vue {
+class GoodsClassificationDeatil extends Vue {
   public hoverIndex = 0; // 鼠标移入的索引
   public hoverDetailsId = this.GoodsClassificationTree[0].classificationId; // 鼠标移入的Id
   public displayImgSrc = ""; // 展示图片的路径
@@ -114,6 +114,7 @@ export default class GoodsClassificationDeatil extends Vue {
     return this.$store.getters.getGoodsList;
   }
 }
+export default toNative(GoodsClassificationDeatil);
 </script>
 
 <style lang="scss" scoped>
