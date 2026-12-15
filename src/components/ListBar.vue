@@ -19,15 +19,13 @@
 </template>
 
 <script lang="ts">
-import Vue from "vue";
-import Component from "vue-class-component";
-import { Watch } from "vue-property-decorator";
+import { Component, Vue, toNative, Watch } from "vue-facing-decorator";
 import GoodsClassificationDeatil from "./goodsClassifcation.vue";
 import ShadowMask from "./shadowMask.vue";
 @Component({
   components: { GoodsClassificationDeatil, ShadowMask },
 })
-export default class ListBar extends Vue {
+class ListBar extends Vue {
   public shadow = false;
 
   @Watch("hoverIndex")
@@ -51,6 +49,7 @@ export default class ListBar extends Vue {
     return this.$store.getters.getGoodsClassificationTree;
   }
 }
+export default toNative(ListBar);
 </script>
 <style lang="scss" scoped>
 .classification-list-background {

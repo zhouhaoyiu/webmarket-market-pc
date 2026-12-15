@@ -127,17 +127,17 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 type Result = {
   code: number;
   msg: string;
   data: any;
 };
 
-import { Component, Vue } from "vue-property-decorator";
 @Component({
   components: {},
 })
-export default class Login extends Vue {
+class Login extends Vue {
   public userName = "";
   public passWord = "";
 
@@ -223,6 +223,7 @@ export default class Login extends Vue {
     }
   }
 }
+export default toNative(Login);
 </script>
 
 <style lang="scss" scoped>

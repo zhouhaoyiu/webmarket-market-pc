@@ -38,14 +38,13 @@
   </div>
 </template>
 <script lang="ts">
+import { Component, Vue, toNative } from "vue-facing-decorator";
 import { orderArr } from "type";
-import Vue from "vue";
-import Component from "vue-class-component";
 
 @Component({
   components: {},
 })
-export default class Order extends Vue {
+class Order extends Vue {
   orderStatusColor: { [key: number]: string } = {
     0: "#f5f5f5",
     1: "#ff333320",
@@ -73,6 +72,7 @@ export default class Order extends Vue {
     this.$message.error("网络错误");
   }
 }
+export default toNative(Order);
 </script>
 
 <style lang="scss" scoped>

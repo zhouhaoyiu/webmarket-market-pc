@@ -11,11 +11,11 @@
 </template>
 
 <script lang="ts">
-import { Component, Vue } from "vue-property-decorator";
+import { Component, Vue, toNative } from "vue-facing-decorator";
 @Component({
   components: {},
 })
-export default class Footer extends Vue {
+class Footer extends Vue {
   public openInfoDialog(): void {
     this.$notify({
       title: '关于',
@@ -27,6 +27,7 @@ export default class Footer extends Vue {
     });
   }
 }
+export default toNative(Footer);
 </script>
 
 <style lang="scss" scoped>

@@ -81,10 +81,8 @@
 </template>
 
 <script lang="ts">
+import { Component, Vue, toNative, Watch } from "vue-facing-decorator";
 import dayjs from "dayjs";
-import Vue from "vue";
-import Component from "vue-class-component";
-import { Watch } from "vue-property-decorator";
 
 type shoppingCarArr = Array<{
   goodId: number;
@@ -96,7 +94,7 @@ type shoppingCarArr = Array<{
 @Component({
   components: {},
 })
-export default class ShoppingCar extends Vue {
+class ShoppingCar extends Vue {
   currentShoppingCar: shoppingCarArr = [];
   payDialogVisible: boolean = false;
 
@@ -202,6 +200,7 @@ export default class ShoppingCar extends Vue {
     return sum;
   }
 }
+export default toNative(ShoppingCar);
 </script>
 
 <style lang="scss" scoped>
